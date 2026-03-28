@@ -1,1 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>초대장</title>
+<style>
+  :root{
+    --bg:#f8f6f2; --card:#ffffff; --accent:#6b7cff; --text:#333;
+    --muted:#777;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    background:linear-gradient(180deg,var(--bg),#efecec);
+    color:var(--text);
+    padding:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+  }
+  .card{
+    width:100%;
+    max-width:720px;
+    background:var(--card);
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(15,15,15,0.08);
+    overflow:hidden;
+  }
+  .hero{
+    padding:32px;
+    text-align:center;
+    background:linear-gradient(135deg, rgba(107,124,255,0.12), rgba(107,124,255,0.04));
+  }
+  .title{
+    margin:0;
+    font-size:28px;
+    letter-spacing:0.2px;
+    color:var(--accent);
+  }
+  .subtitle{margin:8px 0 0;color:var(--muted)}
+  .content{
+    display:flex;
+    gap:24px;
+    padding:28px;
+    flex-wrap:wrap;
+  }
+  .left{flex:1 1 300px; min-width:240px}
+  .right{flex:0 0 220px; min-width:200px}
+  p{margin:0 0 12px; line-height:1.5}
+  .detail{
+    background:#fbfbfe; border-radius:8px; padding:16px; margin-top:8px;
+  }
+  .btn{
+    display:inline-block; text-decoration:none; background:var(--accent); color:white;
+    padding:10px 16px; border-radius:8px; margin-top:12px;
+  }
+  footer{padding:18px; text-align:center; color:var(--muted); font-size:13px}
+  @media (max-width:560px){
+    body{padding:20px}
+    .title{font-size:22px}
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="article" aria-labelledby="inv-title">
+    <div class="hero">
+      <h1 id="inv-title" class="title">함께해 주세요 — [이벤트명]</h1>
+      <div class="subtitle">[간단한 한줄 설명 또는 문구]</div>
+    </div>
+
+    <div class="content">
+      <div class="left">
+        <h3>초대 내용</h3>
+        <p>안녕하세요. 귀하를 [이벤트명]에 초대합니다. 즐거운 시간 보내시길 바랍니다.</p>
+
+        <div class="detail" aria-label="이벤트 상세">
+          <p><strong>일시:</strong> 2026년 5월 12일(화) 18:30</p>
+          <p><strong>장소:</strong> 서울특별시 강남구 예시로 123, 예시홀</p>
+          <p><strong>드레스 코드:</strong> 스마트 캐주얼</p>
+        </div>
+
+        <h4 style="margin-top:18px">프로그램</h4>
+        <p>18:30 — 리셉션 / 19:00 — 개회 및 환영사 / 19:30 — 만찬 및 네트워킹</p>
+
+        <a class="btn" href="#rsvp" role="button">참석 여부 회신하기</a>
+      </div>
+
+      <div class="right">
+        <h4>RSVP</h4>
+        <form id="rsvp" onsubmit="handleRSVP(event)">
+          <label style="display:block;margin:8px 0;font-weight:600">이름</label>
+          <input name="name" type="text" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd" />
+          <label style="display:block;margin:8px 0;font-weight:600">참석 여부</label>
+          <select name="attend" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+            <option value="">선택</option>
+            <option value="yes">참석합니다</option>
+            <option value="no">불참합니다</option>
+          </select>
+          <label style="display:block;margin:8px 0;font-weight:600">메시지 (선택)</label>
+          <textarea name="note" rows="3" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd"></textarea>
+          <button type="submit" class="btn" style="width:100%;margin-top:12px">회신 전송</button>
+        </form>
+
+        <script>
+          function handleRSVP(e){
+            e.preventDefault();
+            const f = e.target;
+            const data = {
+              name: f.name.value.trim(),
+              attend: f.attend.value,
+              note: f.note.value.trim()
+            };
+            // 기본 동작: 로컬에서 확인 메시지 보여줌.
+            alert('감사합니다. 회신이 접수되었습니다.\\n이름: ' + data.name + '\\n참석: ' + data.attend);
+            // 실제로 이메일/서버로 전송하려면 여기에 fetch()로 POST 전송하세요.
+            f.reset();
+          }
+        </script>
+      </div>
+    </div>
+
+    <footer>
+      문의: example@email.com · 주최: [주최자명]
+    </footer>
+  </div>
+</body>
+</html>
 
